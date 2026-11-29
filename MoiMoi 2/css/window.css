@@ -1,0 +1,361 @@
+@font-face {
+    font-family: 'pixelFont';
+    src: url('../assets/fonts/Cubic-11-main/fonts/web/Cubic_11.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    /* 桌面顏色 */
+    --win98-blue: #8584d0;
+    --win98-dark-blue: #8584d0;
+    --win98-gray: #c0c0c0;
+    --win98-light-gray: #dfdfdf;
+    --win98-dark-gray: #898a99;
+    --win98-black: #3e3467;
+    --win98-white: #ffffff;
+    --win98-green: #008000;
+    --win98-red: #800000;
+
+    /* 字體 */
+    --win98-font: 'pixelFont', sans-serif;
+    --win98-font-bigSize: 20px;
+    --win98-font-norSize: 16px;
+    --win98-font-smalSize: 12px;
+
+    /* 邊框和陰影 */
+    --win98-border-light: 3px solid var(--win98-white);
+    --win98-border-dark: 3px solid var(--win98-dark-gray);
+    --win98-border-inset-light: 1px solid var(--win98-dark-gray);
+    --win98-border-inset-dark: 1px solid var(--win98-white);
+    --win98-shadow: 3px 3px 0 var(--win98-black);
+    
+    /* 背景圖片 */
+    --win98-bg: url('../assets/img/bg.jpg');
+}
+
+body {
+    font-family: var(--win98-font);
+    font-size: var(--win98-font-norSize);
+    background-color: var(--win98-blue);
+    color: var(--win98-black);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    /* 模擬桌面，防止滾動 */
+}
+
+/* 桌面背景 */
+.desktop {
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--win98-blue);
+    background-image: var(--win98-bg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+/* 視窗樣式 */
+.window {
+    background-color: var(--win98-gray);
+    border-top: var(--win98-border-light);
+    border-left: var(--win98-border-light);
+    border-right: var(--win98-border-dark);
+    border-bottom: var(--win98-border-dark);
+    box-shadow: var(--win98-shadow);
+    position: absolute;
+    min-width: 200px;
+    min-height: 150px;
+    resize: both;
+    /* 允許視窗調整大小 */
+    overflow: hidden;
+}
+
+.window-title-bar {
+    background: linear-gradient(to right, var(--win98-blue), var(--win98-dark-blue));
+    color: var(--win98-white);
+    padding: 2px 4px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: grab;
+}
+
+.window-title-bar.inactive {
+    background: linear-gradient(to right, var(--win98-dark-gray), var(--win98-gray));
+    color: var(--win98-dark-gray);
+}
+
+.window-title {
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.window-controls {
+    display: flex;
+}
+
+.window-control-button {
+    background-color: var(--win98-gray);
+    border-top: var(--win98-border-light);
+    border-left: var(--win98-border-light);
+    border-right: var(--win98-border-dark);
+    border-bottom: var(--win98-border-dark);
+    width: 16px;
+    height: 14px;
+    margin-left: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.window-control-button:active {
+    border-top: var(--win98-border-dark);
+    border-left: var(--win98-border-dark);
+    border-right: var(--win98-border-light);
+    border-bottom: var(--win98-border-light);
+    background-color: var(--win98-light-gray);
+}
+
+.window-content {
+    padding: 8px;
+    overflow: auto;
+    height: calc(100% - 24px);
+    /* 減去標題欄高度 */
+}
+
+/* 按鈕樣式 */
+button,
+.button {
+    background-color: var(--win98-gray);
+    border-top: var(--win98-border-light);
+    border-left: var(--win98-border-light);
+    border-right: var(--win98-border-dark);
+    border-bottom: var(--win98-border-dark);
+    padding: 4px 8px;
+    font-family: var(--win98-font);
+    font-size: var(--win98-font-norSize);
+    color: var(--win98-black);
+    cursor: pointer;
+    outline: none;
+}
+
+button:hover,
+.button:hover {
+    background-color: var(--win98-light-gray);
+}
+
+button:active,
+.button:active {
+    border-top: var(--win98-border-dark);
+    border-left: var(--win98-border-dark);
+    border-right: var(--win98-border-light);
+    border-bottom: var(--win98-border-light);
+    background-color: var(--win98-light-gray);
+    padding: 5px 7px 3px 9px;
+}
+
+/* 輸入框和選擇框 */
+input[type="text"],
+input[type="password"],
+textarea,
+select {
+    background-color: var(--win98-white);
+    border-top: var(--win98-border-inset-light);
+    border-left: var(--win98-border-inset-light);
+    border-right: var(--win98-border-inset-dark);
+    border-bottom: var(--win98-border-inset-dark);
+    padding: 2px;
+    font-family: var(--win98-font);
+    font-size: var(--win98-font-norSize);
+    color: var(--win98-black);
+    outline: none;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--win98-blue);
+}
+
+/* 選單樣式 */
+.menu-bar {
+    background-color: var(--win98-gray);
+    border-bottom: var(--win98-border-dark);
+    display: flex;
+    padding: 1px;
+}
+
+.menu-item {
+    padding: 2px 8px;
+    cursor: pointer;
+    position: relative;
+}
+
+.menu-item:hover {
+    background-color: var(--win98-blue);
+    color: var(--win98-white);
+}
+
+.menu-item.active {
+    background-color: var(--win98-blue);
+    color: var(--win98-white);
+}
+
+.dropdown-menu {
+    position: absolute;
+    background-color: var(--win98-gray);
+    border-top: var(--win98-border-light);
+    border-left: var(--win98-border-light);
+    border-right: var(--win98-border-dark);
+    border-bottom: var(--win98-border-dark);
+    box-shadow: var(--win98-shadow);
+    list-style: none;
+    margin: 0;
+    padding: 2px;
+    z-index: 1000;
+    display: none;
+    /* 預設隱藏 */
+}
+
+.menu-item:hover>.dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu-item {
+    padding: 2px 16px 2px 8px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.dropdown-menu-item:hover {
+    background-color: var(--win98-blue);
+    color: var(--win98-white);
+}
+
+.dropdown-menu-item.separator {
+    border-bottom: 1px solid var(--win98-dark-gray);
+    margin: 2px 0;
+    padding: 0;
+}
+
+/* 任務欄 */
+.taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 28px;
+    background-color: var(--win98-gray);
+    border-top: var(--win98-border-light);
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    box-sizing: border-box;
+    z-index: 999;
+}
+
+.start-button {
+    background-color: var(--win98-gray);
+    border-top: var(--win98-border-light);
+    border-left: var(--win98-border-light);
+    border-right: var(--win98-border-dark);
+    border-bottom: var(--win98-border-dark);
+    padding: 2px 6px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin-right: 4px;
+}
+
+.start-button:active {
+    border-top: var(--win98-border-dark);
+    border-left: var(--win98-border-dark);
+    border-right: var(--win98-border-light);
+    border-bottom: var(--win98-border-light);
+    background-color: var(--win98-light-gray);
+    padding: 3px 5px 1px 7px;
+    /* 模擬按下位移 */
+}
+
+.start-button img {
+    height: 16px;
+    margin-right: 4px;
+    image-rendering: pixelated;
+    /* 確保像素風格 */
+}
+
+.taskbar-separator {
+    width: 2px;
+    height: 100%;
+    background-color: var(--win98-dark-gray);
+    border-left: 1px solid var(--win98-white);
+    margin: 0 4px;
+}
+
+.taskbar-clock {
+    margin-left: auto;
+    padding: 2px 6px;
+    background-color: var(--win98-dark-gray);
+    border-top: var(--win98-border-inset-light);
+    border-left: var(--win98-border-inset-light);
+    border-right: var(--win98-border-inset-dark);
+    border-bottom: var(--win98-border-inset-dark);
+    color: var(--win98-white);
+}
+
+/* 滾動條 (基本模擬，更複雜的需要 JS) */
+::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--win98-light-gray);
+    border-top: var(--win98-border-inset-light);
+    border-left: var(--win98-border-inset-light);
+    border-right: var(--win98-border-inset-dark);
+    border-bottom: var(--win98-border-inset-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--win98-gray);
+    border-top: var(--win98-border-light);
+    border-left: var(--win98-border-light);
+    border-right: var(--win98-border-dark);
+    border-bottom: var(--win98-border-dark);
+}
+
+::-webkit-scrollbar-button {
+    background-color: var(--win98-gray);
+    border-top: var(--win98-border-light);
+    border-left: var(--win98-border-light);
+    border-right: var(--win98-border-dark);
+    border-bottom: var(--win98-border-dark);
+    width: 16px;
+    height: 16px;
+}
+
+::-webkit-scrollbar-button:active {
+    border-top: var(--win98-border-dark);
+    border-left: var(--win98-border-dark);
+    border-right: var(--win98-border-light);
+    border-bottom: var(--win98-border-light);
+    background-color: var(--win98-light-gray);
+}
+
+/* 輔助類 */
+.pixelated {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -webkit-optimize-contrast;
+}
